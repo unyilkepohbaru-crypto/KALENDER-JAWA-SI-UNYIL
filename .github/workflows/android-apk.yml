@@ -6,6 +6,7 @@ on:
     paths:
       - 'index.html'
       - 'icon.svg'
+      - 'assets/icon.png.b64'
       - 'manifest.json'
       - 'sw.js'
       - 'package.json'
@@ -33,16 +34,11 @@ jobs:
         run: |
           mkdir -p www assets
           cp index.html icon.svg manifest.json sw.js www/
-          python -m pip install --quiet cairosvg
-          python - <<'PY'
-          import cairosvg
-          cairosvg.svg2png(url='icon.svg', write_to='assets/icon.png', output_width=1024, output_height=1024)
-          PY
+          base64 -d assets/icon.png.b64 > assets/icon.png
       - name: Add Android platform
         run: npx cap add android
       - name: Generate native Android launcher icons
-        run: |
-          npx --yes @capacitor/assets generate --android
+        run: npx --yes @capacitor/assets generate --android
       - name: Sync web app
         run: npx cap sync android
       - name: Build debug APK
