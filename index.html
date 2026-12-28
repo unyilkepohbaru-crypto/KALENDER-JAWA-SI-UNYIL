@@ -59,4 +59,5 @@ $('bgImage').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileRea
 $('clearBg').onclick=()=>{localStorage.removeItem('kj-bg');localStorage.removeItem('kj-image');document.body.style.backgroundImage='linear-gradient(135deg,#d7f0ed,#e9e2cc)';document.body.style.backgroundColor='';$('bgColor').value='#d7f0ed'};
 try{let c=localStorage.getItem('kj-bg'),im=localStorage.getItem('kj-image'),op=localStorage.getItem('kj-opacity');if(c){document.body.style.background=c;$('bgColor').value=c}if(im)document.body.style.backgroundImage='url("'+im+'")';if(op){document.documentElement.style.setProperty('--glass','rgba(255,255,255,'+(op/100)+')');$('opacity').value=op}}catch(e){}
 render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
