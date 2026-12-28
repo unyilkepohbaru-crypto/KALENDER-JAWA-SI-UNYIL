@@ -1,16 +1,27 @@
 # Kalender Jawa Si Unyil
 
-Aplikasi kalender web sederhana berbahasa Indonesia.
+Aplikasi kalender web responsif berbahasa Indonesia.
 
 ## Menjalankan
-- Buka `index.html` langsung di browser, atau aktifkan GitHub Pages dari Settings → Pages → Deploy from a branch → `main` → `/ (root)`.
-- Setelah aktif, alamat web biasanya: https://unyilkepohbaru-crypto.github.io/KALENDER-JAWA-SI-UNYIL/
+- Buka `index.html` di browser, atau gunakan GitHub Pages.
+- Setelah Pages aktif, alamat web: https://unyilkepohbaru-crypto.github.io/KALENDER-JAWA-SI-UNYIL/
 
 ## Fitur
-- Kalender Masehi bulanan dan navigasi tanggal.
-- Perhitungan pasaran dan weton berdasarkan acuan 17 Agustus 1945 = Jumat Legi.
-- Sorotan tanggal yang tercantum pada daftar hari libur pilihan 2026–2027.
-- Pilih warna, foto latar, dan transparansi panel; preferensi disimpan lokal di browser.
+- Kalender Masehi bulanan dengan navigasi dan penanda hari ini.
+- Hitungan weton dan pasaran Jawa dengan acuan 17 Agustus 1945 = Jumat Legi.
+- Penanda hari libur nasional 2026 dan 2027 serta cuti bersama 2027.
+- Pengaturan warna latar, foto latar sendiri, dan transparansi panel.
+- Dapat dipasang dari Chrome sebagai aplikasi web (PWA) dan mendukung cache offline setelah dibuka online pertama kali.
 
-## Catatan akurasi
-Tanggal hari raya Islam dapat berubah mengikuti penetapan pemerintah. Daftar hari libur di aplikasi adalah data awal dan bukan pengganti kalender resmi SKB 3 Menteri. Cuti bersama belum dimasukkan.
+## Aktifkan GitHub Pages (sekali saja)
+1. Buka Settings repository.
+2. Pilih menu Pages.
+3. Pada Build and deployment, pilih Source: **GitHub Actions**.
+4. Tunggu workflow "Deploy Kalender Jawa Si Unyil to GitHub Pages" selesai dengan status hijau.
+
+## Catatan
+- Tanggal 2027 mengikuti SKB 3 Menteri. Tanggal Idulfitri dan Iduladha tetap mengikuti ketetapan resmi pemerintah bila ada perubahan.
+- Cuti bersama 2027 ditandai terpisah dari libur nasional.
+- Pengaturan foto/warna disimpan di browser perangkat yang digunakan, tidak tersinkron otomatis ke perangkat lain.
+
+Sumber kalender libur 2027: https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027
