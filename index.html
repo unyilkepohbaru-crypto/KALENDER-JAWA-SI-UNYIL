@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123c52"><title>Kalender Jawa Si Unyil</title>
+<style>
+:root{--glass:rgba(255,255,255,.82);--ink:#173447;--accent:#087f8c}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(135deg,#d7f0ed,#e9e2cc);background-size:cover;background-position:center;background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;background:rgba(255,255,255,var(--veil,.12));pointer-events:none}
+main{position:relative;max-width:1050px;margin:auto;padding:18px}.panel{background:var(--glass);backdrop-filter:blur(12px);border:1px solid #ffffff99;border-radius:20px;padding:18px;box-shadow:0 12px 35px #16384b18;margin-bottom:15px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:clamp(23px,4vw,34px);margin:0;color:#07566a}.sub{color:#526c78;margin:4px 0}
+button,select,input{font:inherit;border:1px solid #b8cbd0;border-radius:10px;padding:9px 12px;background:#fff;color:#173447}button{cursor:pointer;background:#087f8c;color:white;border:0;font-weight:650}button.secondary{background:#e4f1f1;color:#07566a}button:active{transform:scale(.98)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.monthbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0}.monthbar h2{margin:0;text-align:center;font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.dow{text-align:center;font-weight:700;color:#46636f;padding:7px 0}.day{min-height:92px;padding:8px;background:#ffffffa8;border:1px solid #d6e3e5;border-radius:12px;cursor:pointer;overflow:hidden}.day.muted{opacity:.42}.day.today{outline:2px solid var(--accent)}.day.selected{background:#d9f4f0;border-color:var(--accent)}.num{font-weight:800;font-size:18px}.pasaran{font-size:11px;color:#087f8c;font-weight:700;margin-top:3px}.holiday{font-size:10px;color:#b33b38;margin-top:4px;line-height:1.2}.eventdot{font-size:10px;color:#805a15}
+.details{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}.bigdate{font-size:27px;font-weight:800;color:#07566a}.weton{font-size:17px;font-weight:700}.mutedtext{color:#607781;font-size:13px}
+.settings{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.settings label{font-size:13px;display:flex;gap:6px;align-items:center}
+footer{text-align:center;color:#58717b;font-size:12px;padding:8px}
+@media(max-width:650px){main{padding:10px}.panel{padding:13px;border-radius:16px}.day{min-height:70px;padding:5px}.num{font-size:16px}.pasaran{font-size:10px}.holiday{font-size:9px}.details{grid-template-columns:1fr}.dow{font-size:12px}}
+</style></head>
+<body><main>
+<section class="panel"><header><div><h1>🌙 Kalender Jawa Si Unyil</h1><p class="sub">Kalender Masehi • Pasaran Jawa • Weton • Hari libur</p></div><button class="secondary" id="todayBtn">Hari ini</button></header></section>
+<section class="panel">
+<div class="monthbar"><button class="secondary" id="prev">‹</button><h2 id="monthTitle"></h2><button class="secondary" id="next">›</button></div>
+<div class="grid" id="calendar"></div>
+</section>
+<section class="details">
+<div class="panel"><div class="mutedtext">Tanggal yang dipilih</div><div class="bigdate" id="dateInfo"></div><div class="weton" id="wetonInfo"></div><p id="holidayInfo"></p><div class="mutedtext" id="extraInfo">Pilih tanggal pada kalender untuk melihat keterangannya.</div></div>
+<div class="panel"><h3 style="margin-top:0">🎨 Tampilan kalender</h3><div class="settings">
+<label>Warna latar <input type="color" id="bgColor" value="#d7f0ed"></label>
+<label>Transparansi <input type="range" id="opacity" min="15" max="100" value="82"></label>
+<label>Foto latar <input type="file" id="bgImage" accept="image/*"></label>
+<button class="secondary" id="clearBg">Reset latar</button>
+</div><p class="mutedtext">Atur transparansi panel dan pasang foto sendiri sebagai latar belakang. Pengaturan tersimpan di perangkat ini.</p></div>
+</section>
+<section class="panel"><h3 style="margin-top:0">📌 Keterangan pasaran</h3><p>Urutan pasaran: Legi → Pahing → Pon → Wage → Kliwon. Weton menggabungkan nama hari dan pasaran.</p><p class="mutedtext">Catatan: tanggal merah yang ditampilkan merupakan daftar hari libur nasional pilihan; periksa pengumuman resmi pemerintah untuk kepastian cuti bersama dan perubahan tahunan.</p></section>
+<footer>Kalender Jawa Si Unyil • Dibuat untuk membantu mengenal weton dan pasaran Jawa.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),months=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],days=['Min','Sen','Sel','Rab','Kam','Jum','Sab'],pasaran=['Legi','Pahing','Pon','Wage','Kliwon'];
+// Anchor: 17 Agustus 1945 dikenal sebagai Jumat Legi.
+const anchor=Date.UTC(1945,7,17);
+function weton(d){let n=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-anchor)/86400000);return days[d.getDay()]+' '+pasaran[((n%5)+5)%5]}
+const holidays={
+'2026-01-01':'Tahun Baru Masehi','2026-01-16':'Isra Mikraj Nabi Muhammad SAW','2026-02-17':'Tahun Baru Imlek','2026-03-19':'Hari Suci Nyepi','2026-03-20':'Idul Fitri*','2026-03-21':'Idul Fitri*','2026-04-03':'Wafat Yesus Kristus','2026-05-01':'Hari Buruh','2026-05-14':'Kenaikan Yesus Kristus','2026-05-27':'Idul Adha*','2026-05-31':'Hari Waisak','2026-06-01':'Hari Lahir Pancasila','2026-06-16':'1 Muharam*','2026-08-17':'Hari Kemerdekaan RI','2026-08-25':'Maulid Nabi*','2026-12-25':'Hari Natal',
+'2027-01-01':'Tahun Baru Masehi','2027-02-06':'Tahun Baru Imlek','2027-03-10':'Idul Fitri*','2027-03-11':'Idul Fitri*','2027-03-26':'Wafat Yesus Kristus','2027-05-01':'Hari Buruh','2027-05-06':'Idul Adha*','2027-05-17':'Hari Waisak','2027-05-20':'Kenaikan Yesus Kristus','2027-05-31':'1 Muharam*','2027-06-01':'Hari Lahir Pancasila','2027-08-17':'Hari Kemerdekaan RI','2027-08-14':'Maulid Nabi*','2027-12-25':'Hari Natal'
+};
+let view=new Date();view.setDate(1);let selected=new Date();
+function key(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function same(a,b){return key(a)===key(b)}
+function render(){ $('monthTitle').textContent=months[view.getMonth()]+' '+view.getFullYear();let root=$('calendar');root.innerHTML='';days.forEach(x=>{let e=document.createElement('div');e.className='dow';e.textContent=x;root.append(e)});
+let first=new Date(view.getFullYear(),view.getMonth(),1),start=new Date(first);start.setDate(1-first.getDay());
+for(let i=0;i<42;i++){let d=new Date(start);d.setDate(start.getDate()+i);let el=document.createElement('div');el.className='day'+(d.getMonth()!==view.getMonth()?' muted':'')+(same(d,new Date())?' today':'')+(same(d,selected)?' selected':'');let h=holidays[key(d)];el.innerHTML='<div class="num">'+d.getDate()+'</div><div class="pasaran">'+weton(d).split(' ')[1]+'</div>'+(h?'<div class="holiday">'+h+'</div>':'');el.onclick=()=>{selected=d;render();showDate()};root.append(el)}
+showDate()}
+function showDate(){let d=selected;$('dateInfo').textContent=d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear();$('wetonInfo').textContent='Weton: '+weton(d);$('holidayInfo').textContent=holidays[key(d)]?'🔴 '+holidays[key(d)]:'Tidak tercatat sebagai tanggal merah pada daftar.';$('extraInfo').textContent='Hari '+days[d.getDay()]+', pasaran '+weton(d).split(' ')[1]+'.'+(holidays[key(d)]?' Tanda * berarti tanggal keagamaan dapat mengikuti penetapan resmi.':'')}
+$('prev').onclick=()=>{view.setMonth(view.getMonth()-1);render()};$('next').onclick=()=>{view.setMonth(view.getMonth()+1);render()};$('todayBtn').onclick=()=>{selected=new Date();view=new Date(selected.getFullYear(),selected.getMonth(),1);render()};
+$('bgColor').oninput=e=>{document.body.style.backgroundColor=e.target.value;document.body.style.backgroundImage='none';localStorage.setItem('kj-bg',e.target.value)};
+$('opacity').oninput=e=>{document.documentElement.style.setProperty('--glass','rgba(255,255,255,'+(e.target.value/100)+')');localStorage.setItem('kj-opacity',e.target.value)};
+$('bgImage').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{document.body.style.backgroundImage='url("'+r.result+'")';localStorage.setItem('kj-image',r.result)};r.readAsDataURL(f)};
+$('clearBg').onclick=()=>{localStorage.removeItem('kj-bg');localStorage.removeItem('kj-image');document.body.style.backgroundImage='linear-gradient(135deg,#d7f0ed,#e9e2cc)';document.body.style.backgroundColor='';$('bgColor').value='#d7f0ed'};
+try{let c=localStorage.getItem('kj-bg'),im=localStorage.getItem('kj-image'),op=localStorage.getItem('kj-opacity');if(c){document.body.style.background=c;$('bgColor').value=c}if(im)document.body.style.backgroundImage='url("'+im+'")';if(op){document.documentElement.style.setProperty('--glass','rgba(255,255,255,'+(op/100)+')');$('opacity').value=op}}catch(e){}
+render();
+</script></body></html>
