@@ -1,0 +1,19 @@
+{
+  "name": "Kalender Jawa Si Unyil",
+  "short_name": "Kalender Si Unyil",
+  "description": "Kalender Jawa, weton, pasaran, hari libur dan cuti bersama.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#d7f0ed",
+  "theme_color": "#123c52",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
