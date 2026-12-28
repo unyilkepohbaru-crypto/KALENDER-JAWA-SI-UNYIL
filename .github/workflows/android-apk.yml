@@ -29,12 +29,20 @@ jobs:
           java-version: '21'
       - name: Install dependencies
         run: npm install
-      - name: Prepare web assets
+      - name: Prepare web assets and Android icon source
         run: |
-          mkdir -p www
+          mkdir -p www assets
           cp index.html icon.svg manifest.json sw.js www/
+          python -m pip install --quiet cairosvg
+          python - <<'PY'
+          import cairosvg
+          cairosvg.svg2png(url='icon.svg', write_to='assets/icon.png', output_width=1024, output_height=1024)
+          PY
       - name: Add Android platform
         run: npx cap add android
+      - name: Generate native Android launcher icons
+        run: |
+          npx --yes @capacitor/assets generate --android
       - name: Sync web app
         run: npx cap sync android
       - name: Build debug APK
