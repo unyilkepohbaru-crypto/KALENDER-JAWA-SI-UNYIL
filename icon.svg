@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#087f8c"/><rect x="80" y="105" width="352" height="326" rx="38" fill="#fff"/><path d="M80 145q0-40 40-40h272q40 0 40 40v48H80z" fill="#123c52"/><g fill="#087f8c"><rect x="139" y="225" width="55" height="50" rx="10"/><rect x="229" y="225" width="55" height="50" rx="10"/><rect x="319" y="225" width="55" height="50" rx="10"/><rect x="139" y="305" width="55" height="50" rx="10"/><rect x="229" y="305" width="55" height="50" rx="10"/></g><path d="M256 302c-34-29-65 20 0 62 65-42 34-91 0-62" fill="#e0a83b"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e7fbff"/><stop offset="1" stop-color="#91d9f5"/></linearGradient><linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#258acb"/><stop offset="1" stop-color="#07558e"/></linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="#087f8c"/>
+<circle cx="256" cy="256" r="224" fill="url(#bg)" stroke="#fff" stroke-width="14"/>
+<g transform="translate(0 5)">
+<rect x="265" y="105" width="174" height="220" rx="22" fill="#fff" stroke="#123c52" stroke-width="12"/>
+<path d="M265 145q0-40 22-40h130q22 0 22 40v34H265z" fill="#123c52"/>
+<path d="M302 91v35M402 91v35" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+<g fill="#28a5c7"><rect x="290" y="199" width="32" height="29" rx="6"/><rect x="337" y="199" width="32" height="29" rx="6"/><rect x="384" y="199" width="32" height="29" rx="6"/><rect x="290" y="246" width="32" height="29" rx="6"/><rect x="337" y="246" width="32" height="29" rx="6"/></g>
+<path d="M353 245c-19-17-36 12 0 36 36-24 19-53 0-36" fill="#f0ad35"/>
+<path d="M92 344c4-69 37-112 91-112s87 43 91 112v53H92z" fill="url(#shirt)" stroke="#123c52" stroke-width="11"/>
+<path d="M138 243q45-48 90 0l-10 51h-70z" fill="#f1bd8a"/>
+<ellipse cx="184" cy="219" rx="65" ry="70" fill="#9a5b35" stroke="#63371f" stroke-width="8"/>
+<path d="M113 205q6-94 78-94 69 0 77 94-48-28-82-28-35 0-73 28" fill="#145b9b" stroke="#0b3e70" stroke-width="10"/>
+<path d="M119 194q65-35 139 0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+<path d="M153 277l31 30 31-30" fill="none" stroke="#8fd4f3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M256 427h0" stroke="#fff" stroke-width="2"/>
+</svg>
